@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Formulaire inscription Casting</title>
+  <link rel="stylesheet" href="css/style.css" />
+  
+  <!-- Google API et EmailJS -->
+  <script src="https://apis.google.com/js/api.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script>
+    // Initialisez EmailJS (remplacez avec votre Public Key)
+    (function () {
+      emailjs.init("KbhrDctGZl1w_JSxn");
+    })();
+  </script>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Formulaire d’inscription au Casting</h1>
+    <form id="contactForm" enctype="multipart/form-data" novalidate>
+      <!-- Formulaire complet ici -->
+      <!-- (même contenu que précédemment pour tous les champs) -->
+
+      <!-- Informations personnelles -->
+      <h2>📌 Informations personnelles</h2>
+      <label for="name">Nom complet *</label>
+      <input type="text" id="name" name="name" required />
+
+      <label for="birthdate">Date de naissance *</label>
+      <input type="date" id="birthdate" name="birthdate" required />
+
+      <label for="gender">Genre (optionnel)</label>
+      <select id="gender" name="gender">
+        <option value="">-- Choisir --</option>
+        <option value="Homme">Homme</option>
+        <option value="Femme">Femme</option>
+        <option value="Autre">Autre</option>
+        <option value="Préférer ne pas dire">Préférer ne pas dire</option>
+      </select>
+
+      <label for="city">Ville / Pays de résidence *</label>
+      <input type="text" id="city" name="city" required />
+
+      <label for="nationality">Nationalité *</label>
+      <input type="text" id="nationality" name="nationality" required />
+
+      <!-- Coordonnées -->
+      <h2>📞 Coordonnées</h2>
+      <label for="email">Adresse e-mail *</label>
+      <input type="email" id="email" name="email" required />
+
+      <label for="phone">Numéro de téléphone *</label>
+      <input type="tel" id="phone" name="phone" required />
+
+      <label for="socials">Compte(s) réseaux sociaux</label>
+      <textarea id="socials" name="socials" placeholder="Instagram, TikTok, LinkedIn…"></textarea>
+
+      <!-- Présentation visuelle -->
+      <h2>📸 Présentation visuelle</h2>
+      <label for="portrait">Photo portrait récente *</label>
+      <input type="file" id="portrait" name="portrait" accept="image/*" required />
+
+      <label for="fullphoto">Photo en pied *</label>
+      <input type="file" id="fullphoto" name="fullphoto" accept="image/*" required />
+
+      <label for="video">Vidéo de présentation (optionnel)</label>
+      <input type="file" id="video" name="video" accept="video/*" />
+
+      <!-- Profil artistique -->
+      <h2>🎭 Profil artistique</h2>
+      <label for="experience">Expérience dans le domaine</label>
+      <textarea id="experience" name="experience"></textarea>
+
+      <label for="talents">Talents spécifiques *</label>
+      <textarea id="talents" name="talents" required></textarea>
+
+      <label for="languages">Langues parlées *</label>
+      <input type="text" id="languages" name="languages" required />
+
+      <label for="availability">Disponibilités</label>
+      <textarea id="availability" name="availability"></textarea>
+
+      <!-- Documents complémentaires -->
+      <h2>📄 Documents complémentaires</h2>
+      <label for="cv">CV artistique (upload obligatoire)</label>
+      <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx" required />
+
+      <label for="portfolio">Book / Portfolio (upload ou lien)</label>
+      <input type="file" id="portfolio" name="portfolio" accept=".pdf,.doc,.docx,image/*" />
+      <input type="url" id="portfolioLink" name="portfolioLink" placeholder="Lien web" />
+
+      <!-- Motivation -->
+      <h2>📝 Motivation</h2>
+      <label for="motivation">Pourquoi souhaitez-vous participer à ce casting ? *</label>
+      <textarea id="motivation" name="motivation" required></textarea>
+
+      <label for="expect">Ce que vous espérez retirer de cette expérience (optionnel)</label>
+      <textarea id="expect" name="expect"></textarea>
+
+      <!-- Consentements -->
+      <h2>✅ Consentements</h2>
+      <div class="checkbox-group">
+        <label><input type="checkbox" name="consent1" required /> J’accepte les conditions générales *</label>
+        <label><input type="checkbox" name="consent2" required /> J’autorise l’utilisation de mes données *</label>
+        <label><input type="checkbox" name="consent3" /> Je consens à l’utilisation de mes images</label>
+      </div>
+
+      <button type="submit">Envoyer le formulaire d'inscription</button>
+    </form>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>
